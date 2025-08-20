@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}{{ musica.title if musica else 'Música não encontrada' }} - Catálogo Deezer{% endblock %}
+
+{% block content %}
+{% if musica %}
+    <div class="row">
+        <div class="col-md-4">
+            <img src="{{ musica.album.cover_xl }}" class="img-fluid rounded" alt="{{ musica.album.title }}">
+        </div>
+        <div class="col-md-8">
+            <h1>{{ musica.title }}</h1>
+            <p class="lead">
+                <strong>Artista:</strong> 
+                <a href="/artista/{{ musica.artist.id }}">{{ musica.artist.name }}</a>
+            </p>
+            <p>
+                <strong>Álbum:</strong> 
+                <a href="/album/{{ musica.album.id }}">{{ musica.album.title }}</a>
+            </p>
+            <p><strong>Duração:</strong> {{ (musica.duration // 60) }}:{{ "%02d" % (musica.duration % 60) }}</p>
+            <p><strong>Data de lançamento:</strong> {{ musica.release_date }}</p>
+            
+            <div class="mt-4">
+                <a href="{{ musica.link }}" target="_blank" class="btn btn-primary me-2">
+                    <i class="bi bi-play-fill"></i> Ouvir no Deezer
+                </a>
+                <a href="/artista/{{ musica.artist.id }}" class="btn btn-outline-primary">
+                    <i class="bi bi-person"></i> Ver Artista
+                </a>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <div class="alert alert-danger">
+        Música não encontrada.
+    </div>
+{% endif %}
+{% endblock %}

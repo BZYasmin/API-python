@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}{{ album.title if album else 'Álbum não encontrado' }} - Catálogo Deezer{% endblock %}
+
+{% block content %}
+{% if album %}
+    <div class="row">
+        <div class="col-md-4">
+            <img src="{{ album.cover_xl }}" class="img-fluid rounded" alt="{{ album.title }}">
+        </div>
+        <div class="col-md-8">
+            <h1>{{ album.title }}</h1>
+            <p class="lead">
+                <strong>Artista:</strong> 
+                <a href="/artista/{{ album.artist.id }}">{{ album.artist.name }}</a>
+            </p>
+            <p><strong>Data de lançamento:</strong> {{ album.release_date }}</p>
+            <p><strong>Total de músicas:</strong> {{ album.nb_tracks }}</p>
+            
+            <div class="mt-4">
+                <a href="{{ album.link }}" target="_blank" class="btn btn-primary">
+                    <i class="bi bi-play-fill"></i> Ouvir no Deezer
+                </a>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <div class="alert alert-danger">
+        Álbum não encontrado.
+    </div>
+{% endif %}
+{% endblock %}

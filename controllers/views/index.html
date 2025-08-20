@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 text-center">
+        <h1 class="display-4 mb-4">Bem-vindo ao catálogo Deezer</h1>
+        <p class="lead">Descubra milhões de músicas, artistas e álbuns</p>
+        
+        <form action="/buscar" method="POST" class="mt-4">
+            <div class="input-group mb-3" style="max-width: 500px; margin: 0 auto;">
+                <input type="text" name="query" class="form-control" placeholder="Buscar músicas, artistas..." required>
+                <button class="btn btn-primary" type="submit">
+                    <i class="bi bi-search"></i> Buscar
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4 text-center">
+        <div class="card h-100">
+            <div class="card-body">
+                <i class="bi bi-music-note-list display-1 text-primary"></i>
+                <h3>Músicas Populares</h3>
+                <p>Descubra as músicas mais tocadas</p>
+                <a href="/musicas" class="btn btn-primary">Explorar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 text-center">
+        <div class="card h-100">
+            <div class="card-body">
+                <i class="bi bi-search display-1 text-success"></i>
+                <h3>Buscar</h3>
+                <p>Encontre suas músicas favoritas</p>
+                <a href="/buscar" class="btn btn-success">Buscar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 text-center">
+        <div class="card h-100">
+            <div class="card-body">
+                <i class="bi bi-collection-play display-1 text-warning"></i>
+                <h3>Gêneros</h3>
+                <p>Explore por gênero musical</p>
+                <a href="/generos" class="btn btn-warning">Explorar</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Músicas Populares - Catálogo Deezer{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Músicas Populares</h1>
+
+{% if musicas %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for musica in musicas %}
+        <div class="col">
+            <div class="card music-card h-100">
+                <img src="{{ musica.album.cover_medium }}" class="card-img-top album-cover" alt="{{ musica.album.title }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ musica.title }}</h5>
+                    <p class="card-text">
+                        <strong>Artista:</strong> {{ musica.artist.name }}<br>
+                        <strong>Álbum:</strong> {{ musica.album.title }}<br>
+                        <strong>Duração:</strong> {{ (musica.duration // 60) }}:{{ "%02d" % (musica.duration % 60) }}
+                    </p>
+                </div>
+                <div class="card-footer">
+                    <a href="/musica/{{ musica.id }}" class="btn btn-primary btn-sm">
+                        <i class="bi bi-info-circle"></i> Detalhes
+                    </a>
+                    <a href="{{ musica.link }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                        <i class="bi bi-play-fill"></i> Ouvir
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-warning">
+        Nenhuma música encontrada.
+    </div>
+{% endif %}
+{% endblock %}

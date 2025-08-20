@@ -1,0 +1,102 @@
+/* ===== Estilo Global ===== */
+body {
+    background-color: #f5f3f9; /* lilás bem claro */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #2d0237; /* roxo escuro para textos */
+}
+
+/* ===== Navbar ===== */
+.navbar {
+    background: linear-gradient(90deg, #6a0dad, #9b4dca); /* roxo degradê */
+}
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.3rem;
+    color: #fff !important;
+}
+.nav-link {
+    color: #e0c6f5 !important;
+    transition: color 0.3s;
+}
+.nav-link:hover {
+    color: #fff !important;
+}
+
+/* ===== Botões ===== */
+.btn-primary {
+    background-color: #6a0dad;
+    border: none;
+}
+.btn-primary:hover {
+    background-color: #520a91;
+}
+
+/* ===== Cards de música e gênero ===== */
+.music-card, .genre-card {
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #fff;
+    box-shadow: 0 3px 8px rgba(106, 13, 173, 0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.music-card:hover, .genre-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 6px 14px rgba(106, 13, 173, 0.35);
+}
+
+.album-cover {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 3px solid #9b4dca;
+}
+
+/* ===== Títulos ===== */
+h1, h2, h3, h4 {
+    color: #6a0dad;
+    font-weight: 600;
+}
+
+/* ===== Links ===== */
+a {
+    color: #6a0dad;
+    text-decoration: none;
+}
+a:hover {
+    color: #520a91;
+    text-decoration: underline;
+}
+
+/* ===== Footer ===== */
+footer {
+    background: linear-gradient(90deg, #520a91, #6a0dad);
+    color: #f1e6fa;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+/* ===== Navbar ainda maior ===== */
+.navbar {
+    background: linear-gradient(90deg, #6a0dad, #9b4dca);
+    padding: 1.5rem 0;  /* aumenta mais a altura */
+}
+
+.navbar-brand {
+    font-size: 1.8rem; /* logo maior */
+}
+
+.nav-link {
+    font-size: 1.2rem;  /* links maiores */
+    padding: 0.7rem 1rem; /* mais espaço ao redor */
+}
+
+/* ===== Botões roxos ===== */
+.btn, .btn-primary, .btn-success, .btn-warning, .btn-info {
+    background-color: #6a0dad !important;
+    border: none !important;
+    color: #fff !important;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #520a91 !important;
+}
